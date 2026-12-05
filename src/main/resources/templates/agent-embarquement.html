@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Embarquement')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4" style="max-width:560px">
+  <div th:replace="~{fragments :: messages}"></div>
+  <div class="card shadow-sm"><div class="card-body">
+    <h4 class="mb-3">Validation de l'embarquement</h4>
+    <form th:action="@{/agent/embarquement}" method="post" class="mb-3">
+      <label class="form-label">Référence du billet</label>
+      <div class="input-group">
+        <input type="text" name="reference" class="form-control font-monospace" placeholder="TGE-20261124-0042" required autofocus>
+        <button class="btn btn-success">Valider</button>
+      </div>
+    </form>
+    <p class="text-muted small mb-0">Pour vendre un billet à un client présent au guichet : recherchez le voyage depuis l'accueil, puis réservez (la vente est enregistrée sur votre compte agent).</p>
+    <a class="btn btn-outline-success mt-3" th:href="@{/}">Vendre un billet</a>
+  </div></div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

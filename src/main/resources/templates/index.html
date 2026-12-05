@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Accueil')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+
+<section class="hero">
+  <div class="container">
+    <span class="badge-jaune d-inline-block mb-3">🇬🇦 Liaisons interurbaines</span>
+    <h1>Voyagez à travers<br>le Gabon, simplement.</h1>
+    <p class="lead mt-3">Réservez votre place, choisissez votre siège et recevez votre billet en quelques clics. Fini la file au guichet.</p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="card search-card">
+    <div class="card-body p-4">
+      <form th:action="@{/voyages}" method="get" class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label">Départ</label>
+          <select name="depart" class="form-select" required>
+            <option value="">Ville de départ</option>
+            <option th:each="v : ${villes}" th:value="${v.id}" th:text="${v.nom}" th:selected="${v.id == depart}"></option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Arrivée</label>
+          <select name="arrivee" class="form-select" required>
+            <option value="">Ville d'arrivée</option>
+            <option th:each="v : ${villes}" th:value="${v.id}" th:text="${v.nom}" th:selected="${v.id == arrivee}"></option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="date" class="form-control" th:value="${date}" required>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-success w-100 py-2">🔍 Rechercher</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-4" th:replace="~{fragments :: messages}"></div>
+
+  <!-- Résultats -->
+  <div class="mt-4" th:if="${recherche}">
+    <h4 class="mb-3">Voyages disponibles</h4>
+    <div class="alert alert-info" th:if="${#lists.isEmpty(voyages)}">
+      Aucun voyage disponible pour ce trajet à cette date. Essayez un autre jour.
+    </div>
+    <div class="trip" th:each="v : ${voyages}">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <div class="d-flex align-items-center flex-grow-1" style="min-width:300px">
+          <div>
+            <div class="heure" th:text="${#temporals.format(v.debut,'HH:mm')}"></div>
+            <div class="ville" th:text="${v.ligne.villeDepart.nom}"></div>
+          </div>
+          <div class="trait"></div>
+          <div class="text-end">
+            <div class="heure" th:text="${#temporals.format(v.fin,'HH:mm')}"></div>
+            <div class="ville" th:text="${v.ligne.villeArrivee.nom}"></div>
+          </div>
+        </div>
+        <div class="text-center">
+          <div class="small text-muted" th:text="${v.ligne.dureeEstimee / 60} + ' h ' + ${v.ligne.dureeEstimee % 60} + ' min'"></div>
+          <span class="pastille"
+                th:classappend="${v.placesDisponibles == 0} ? 'pastille-complet' : (${v.placesDisponibles le 8} ? 'pastille-peu' : 'pastille-ok')"
+                th:text="${v.placesDisponibles == 0} ? 'Complet' : ${v.placesDisponibles} + ' places'"></span>
+        </div>
+        <div class="text-end">
+          <div class="prix" th:text="${#numbers.formatDecimal(v.ligne.prix,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></div>
+          <a class="btn btn-success btn-sm mt-1" th:unless="${v.placesDisponibles == 0}" th:href="@{/voyages/{id}/reserver(id=${v.id})}">Réserver →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Atouts -->
+  <div class="row g-4 mt-4" th:unless="${recherche}">
+    <div class="col-md-4"><div class="feature">
+      <div class="icone">🎫</div><h5>Billet instantané</h5>
+      <p class="text-muted mb-0">Votre billet avec référence unique est généré dès la réservation.</p></div></div>
+    <div class="col-md-4"><div class="feature">
+      <div class="icone">💺</div><h5>Choisissez votre siège</h5>
+      <p class="text-muted mb-0">Visualisez le plan du bus et réservez jusqu'à 5 places à la fois.</p></div></div>
+    <div class="col-md-4"><div class="feature">
+      <div class="icone">↩️</div><h5>Annulation facile</h5>
+      <p class="text-muted mb-0">Annulez gratuitement jusqu'à 3 h avant le départ, remboursement intégral.</p></div></div>
+  </div>
+</div>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mes réservations')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h3 class="mb-4">Mes réservations</h3>
+  <div class="text-center py-5" th:if="${#lists.isEmpty(reservations)}">
+    <div style="font-size:3.5rem">🎫</div>
+    <p class="text-muted">Vous n'avez pas encore de réservation.</p>
+    <a class="btn btn-success" th:href="@{/}">Rechercher un voyage</a>
+  </div>
+  <div class="trip" th:each="r : ${reservations}" th:style="${r.statut.name() == 'ANNULEE'} ? 'border-left-color:#b9c3c0;opacity:.8' : ''">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <div class="fw-bold fs-5" th:text="${r.voyage.ligne.libelle}"></div>
+        <div class="text-muted" th:text="${#temporals.format(r.voyage.debut,'dd/MM/yyyy à HH:mm')} + ' · ' + ${#lists.size(r.billets)} + ' place(s)'"></div>
+        <div class="small text-muted" th:text="'Réservé le ' + ${#temporals.format(r.dateReservation,'dd/MM/yyyy HH:mm')}"></div>
+      </div>
+      <div class="text-end">
+        <span class="pastille" th:classappend="${r.statut.name() == 'CONFIRMEE'} ? 'pastille-ok' : 'pastille-complet'"
+              th:text="${r.statut.name() == 'CONFIRMEE'} ? 'Confirmée' : 'Annulée'"></span>
+        <div class="prix mt-1" th:text="${#numbers.formatDecimal(r.montantTotal,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></div>
+        <a class="btn btn-outline-success btn-sm" th:href="@{/reservations/{id}(id=${r.id})}">Voir les billets</a>
+      </div>
+    </div>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lignes')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h4 class="mb-3">Lignes et tarifs</h4>
+  <form th:action="@{/admin/lignes}" th:object="${form}" method="post" class="row g-2 mb-4">
+    <input type="hidden" th:field="*{id}">
+    <div class="col-md-3"><select th:field="*{villeDepartId}" class="form-select" required>
+      <option value="">Départ</option><option th:each="v : ${villes}" th:value="${v.id}" th:text="${v.nom}"></option></select></div>
+    <div class="col-md-3"><select th:field="*{villeArriveeId}" class="form-select" required>
+      <option value="">Arrivée</option><option th:each="v : ${villes}" th:value="${v.id}" th:text="${v.nom}"></option></select></div>
+    <div class="col-md-2"><input type="number" th:field="*{prix}" class="form-control" placeholder="Prix FCFA" min="1" step="100" required></div>
+    <div class="col-md-2"><input type="number" th:field="*{dureeEstimee}" class="form-control" placeholder="Durée (min)" min="1" required></div>
+    <div class="col-md-2"><button class="btn btn-success" th:text="${form.id == null} ? 'Ajouter' : 'Modifier'"></button>
+      <a class="btn btn-link" th:if="${form.id != null}" th:href="@{/admin/lignes}">Annuler</a></div>
+  </form>
+  <table class="table bg-white shadow-sm align-middle">
+    <thead class="table-success"><tr><th>Trajet</th><th>Prix</th><th>Durée</th><th></th></tr></thead>
+    <tbody>
+      <tr th:each="l : ${lignes}">
+        <td th:text="${l.libelle}"></td>
+        <td th:text="${#numbers.formatDecimal(l.prix,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></td>
+        <td th:text="${l.dureeEstimee / 60} + ' h ' + ${l.dureeEstimee % 60} + ' min'"></td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/lignes(edit=${l.id})}">Modifier</a>
+          <form th:action="@{/admin/lignes/{id}/supprimer(id=${l.id})}" method="post" class="d-inline" onsubmit="return confirm('Supprimer ?');">
+            <button class="btn btn-sm btn-outline-danger">Supprimer</button></form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mes billets')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4" style="max-width:860px">
+  <div th:replace="~{fragments :: messages}"></div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+    <div>
+      <h3 class="mb-1" th:text="${reservation.voyage.ligne.libelle}"></h3>
+      <div class="text-muted" th:text="${#temporals.format(reservation.voyage.debut,'EEEE dd MMMM yyyy · HH:mm')}"></div>
+    </div>
+    <span class="pastille fs-6" th:classappend="${reservation.statut.name() == 'CONFIRMEE'} ? 'pastille-ok' : 'pastille-complet'"
+          th:text="${reservation.statut.name() == 'CONFIRMEE'} ? 'Confirmée' : 'Annulée'"></span>
+  </div>
+
+  <div class="card shadow-sm mb-4"><div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <div class="text-muted small">Prix par place (au moment de la réservation)</div>
+      <div class="fw-bold" th:text="${#numbers.formatDecimal(reservation.prixUnitaire,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></div>
+    </div>
+    <div>
+      <div class="text-muted small">Total</div>
+      <div class="h4 mb-0 text-success" th:text="${#numbers.formatDecimal(reservation.montantTotal,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></div>
+    </div>
+    <div th:if="${reservation.statut.name() == 'ANNULEE'}">
+      <div class="text-muted small">Remboursé</div>
+      <div class="fw-bold" th:text="${#numbers.formatDecimal(reservation.montantRembourse,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></div>
+    </div>
+    <div class="no-print">
+      <button class="btn btn-outline-success btn-sm" onclick="window.print()">🖨️ Imprimer</button>
+      <form th:if="${reservation.statut.name() == 'CONFIRMEE'}" th:action="@{/reservations/{id}/annuler(id=${reservation.id})}" method="post" class="d-inline"
+            onsubmit="return confirm('Annuler cette réservation ? (possible jusqu\'à 3 h avant le départ)');">
+        <button class="btn btn-outline-danger btn-sm">Annuler</button>
+      </form>
+      <a class="btn btn-link btn-sm" th:href="@{/mes-reservations}">← Mes réservations</a>
+    </div>
+  </div></div>
+
+  <div class="ticket" th:each="b : ${reservation.billets}" th:classappend="${b.statut.name() == 'ANNULE'} ? 'annule'">
+    <div class="ticket-main">
+      <div class="d-flex justify-content-between">
+        <span class="petit">🚌 TransGabon Express — Billet</span>
+        <span class="pastille" th:classappend="${b.statut.name() == 'VALIDE'} ? 'pastille-ok' : (${b.statut.name() == 'EMBARQUE'} ? 'pastille-peu' : 'pastille-complet')" th:text="${b.statut}"></span>
+      </div>
+      <div class="ref my-2" th:text="${b.reference}"></div>
+      <div class="row g-2">
+        <div class="col-6"><div class="petit">Passager</div><strong th:text="${b.nomPassager}"></strong></div>
+        <div class="col-6"><div class="petit">Trajet</div><strong th:text="${reservation.voyage.ligne.libelle}"></strong></div>
+        <div class="col-6"><div class="petit">Départ</div><strong th:text="${#temporals.format(reservation.voyage.debut,'dd/MM/yyyy HH:mm')}"></strong></div>
+        <div class="col-6"><div class="petit">Bus</div><strong th:text="${reservation.voyage.bus.immatriculation}"></strong></div>
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <div><div class="petit">Siège</div><div class="siege" th:text="${b.numeroSiege}"></div></div>
+    </div>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

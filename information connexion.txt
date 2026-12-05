@@ -1,0 +1,4 @@
+Rôle	                                                     Email	                                             Mot de passe
+Administrateur	                                     admin@transgabon.ga	                                      admin123
+Agent de guichet	                             agent@transgabon.ga	                                      agent123
+Client	                                             client@transgabon.ga	                                      client123

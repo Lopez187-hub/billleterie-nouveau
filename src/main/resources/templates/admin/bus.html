@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Bus')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h4 class="mb-3">Bus</h4>
+  <form th:action="@{/admin/bus}" th:object="${bus}" method="post" class="row g-2 mb-4">
+    <input type="hidden" th:field="*{id}">
+    <div class="col-md-4"><input type="text" th:field="*{immatriculation}" class="form-control" placeholder="Immatriculation" required></div>
+    <div class="col-md-2"><input type="number" th:field="*{capacite}" class="form-control" min="1" max="100" required></div>
+    <div class="col-md-3"><select th:field="*{statut}" class="form-select">
+      <option th:each="s : ${T(ga.transgabon.billetterie.model.Bus.Statut).values()}" th:value="${s}" th:text="${s}"></option></select></div>
+    <div class="col-md-3"><button class="btn btn-success" th:text="${bus.id == null} ? 'Ajouter' : 'Modifier'"></button>
+      <a class="btn btn-link" th:if="${bus.id != null}" th:href="@{/admin/bus}">Annuler</a></div>
+  </form>
+  <table class="table bg-white shadow-sm align-middle">
+    <thead class="table-success"><tr><th>Immatriculation</th><th>Capacité</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+      <tr th:each="b : ${buses}">
+        <td th:text="${b.immatriculation}"></td><td th:text="${b.capacite}"></td><td th:text="${b.statut}"></td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/bus(edit=${b.id})}">Modifier</a>
+          <form th:action="@{/admin/bus/{id}/supprimer(id=${b.id})}" method="post" class="d-inline" onsubmit="return confirm('Supprimer ?');">
+            <button class="btn btn-sm btn-outline-danger">Supprimer</button></form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

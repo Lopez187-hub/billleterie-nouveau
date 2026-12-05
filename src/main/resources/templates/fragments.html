@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titre)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titre} + ' - TransGabon Express'">TransGabon Express</title>
+  <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+  <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+<nav th:fragment="nav" class="navbar navbar-expand-lg navbar-dark navbar-gabon sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" th:href="@{/}">🚌 TransGabon Express<span class="drapeau"></span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" th:href="@{/}">Rechercher</a></li>
+        <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" th:href="@{/mes-reservations}">Mes réservations</a></li>
+        <li class="nav-item" sec:authorize="hasAnyRole('AGENT','ADMIN')"><a class="nav-link" th:href="@{/agent/embarquement}">Embarquement</a></li>
+        <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Administration</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" th:href="@{/admin}">Tableau de bord</a></li>
+            <li><a class="dropdown-item" th:href="@{/admin/villes}">Villes</a></li>
+            <li><a class="dropdown-item" th:href="@{/admin/lignes}">Lignes</a></li>
+            <li><a class="dropdown-item" th:href="@{/admin/bus}">Bus</a></li>
+            <li><a class="dropdown-item" th:href="@{/admin/voyages}">Voyages</a></li>
+          </ul>
+        </li>
+      </ul>
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/login}">Connexion</a></li>
+        <li class="nav-item" sec:authorize="isAnonymous()"><a class="nav-link" th:href="@{/inscription}">Inscription</a></li>
+        <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" th:href="@{/profil}">👤 <span sec:authentication="name"></span></a></li>
+        <li class="nav-item" sec:authorize="isAuthenticated()">
+          <form th:action="@{/logout}" method="post" class="d-inline">
+            <button class="btn btn-sm btn-outline-light ms-2" type="submit">Déconnexion</button>
+          </form>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div th:fragment="messages">
+  <div class="alert alert-success" th:if="${succes}" th:text="${succes}"></div>
+  <div class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></div>
+</div>
+<footer th:fragment="footer" class="pied">
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span><strong>TransGabon Express</strong> — Libreville · Port-Gentil · Franceville · Oyem · Lambaréné</span>
+    <span>Projet Framework Java · Spring Boot</span>
+  </div>
+</footer>
+<div th:fragment="scripts">
+  <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</div>
+</body>
+</html>

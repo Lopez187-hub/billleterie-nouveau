@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Voyages')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h4 class="mb-3">Programmer un voyage</h4>
+  <form th:action="@{/admin/voyages}" th:object="${form}" method="post" class="row g-2 mb-4">
+    <div class="col-md-3"><select th:field="*{ligneId}" class="form-select" required>
+      <option value="">Ligne</option><option th:each="l : ${lignes}" th:value="${l.id}" th:text="${l.libelle}"></option></select></div>
+    <div class="col-md-3"><select th:field="*{busId}" class="form-select" required>
+      <option value="">Bus</option><option th:each="b : ${buses}" th:value="${b.id}" th:text="${b.immatriculation} + ' (' + ${b.capacite} + ' pl.)'"></option></select></div>
+    <div class="col-md-2"><input type="date" th:field="*{dateDepart}" class="form-control" required></div>
+    <div class="col-md-2"><input type="time" th:field="*{heureDepart}" class="form-control" required></div>
+    <div class="col-md-2"><button class="btn btn-success w-100">Programmer</button></div>
+  </form>
+  <div class="table-responsive">
+    <table class="table bg-white shadow-sm align-middle">
+      <thead class="table-success"><tr><th>Départ</th><th>Trajet</th><th>Bus</th><th>Places libres</th><th>Statut</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="v : ${voyages}">
+          <td th:text="${#temporals.format(v.debut,'dd/MM/yyyy HH:mm')}"></td>
+          <td th:text="${v.ligne.libelle}"></td>
+          <td th:text="${v.bus.immatriculation}"></td>
+          <td th:text="${v.placesDisponibles} + ' / ' + ${v.bus.capacite}"></td>
+          <td th:text="${v.statut}"></td>
+          <td class="text-end">
+            <form th:if="${v.statut.name() == 'PROGRAMME'}" th:action="@{/admin/voyages/{id}/annuler(id=${v.id})}" method="post" class="d-inline"
+                  onsubmit="return confirm('Annuler ce voyage et rembourser les réservations ?');">
+              <button class="btn btn-sm btn-outline-danger">Annuler</button></form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

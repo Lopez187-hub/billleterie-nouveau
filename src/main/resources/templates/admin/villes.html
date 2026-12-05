@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Villes')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4">
+  <div th:replace="~{fragments :: messages}"></div>
+  <h4 class="mb-3">Villes</h4>
+  <form th:action="@{/admin/villes}" th:object="${ville}" method="post" class="row g-2 mb-4">
+    <input type="hidden" th:field="*{id}">
+    <div class="col-md-6"><input type="text" th:field="*{nom}" class="form-control" placeholder="Nom de la ville" required></div>
+    <div class="col-md-3"><button class="btn btn-success" th:text="${ville.id == null} ? 'Ajouter' : 'Modifier'"></button>
+      <a class="btn btn-link" th:if="${ville.id != null}" th:href="@{/admin/villes}">Annuler</a></div>
+  </form>
+  <table class="table bg-white shadow-sm align-middle">
+    <thead class="table-success"><tr><th>#</th><th>Nom</th><th></th></tr></thead>
+    <tbody>
+      <tr th:each="v : ${villes}">
+        <td th:text="${v.id}"></td><td th:text="${v.nom}"></td>
+        <td class="text-end">
+          <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/villes(edit=${v.id})}">Modifier</a>
+          <form th:action="@{/admin/villes/{id}/supprimer(id=${v.id})}" method="post" class="d-inline" onsubmit="return confirm('Supprimer ?');">
+            <button class="btn btn-sm btn-outline-danger">Supprimer</button></form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

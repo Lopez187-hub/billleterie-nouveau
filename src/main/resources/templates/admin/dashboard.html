@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tableau de bord')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4">
+  <h3 class="mb-4">📊 Tableau de bord</h3>
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="stat"><div class="libelle">Voyages du jour</div>
+      <div class="valeur" th:text="${#lists.size(d.voyagesDuJour)}"></div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat jaune"><div class="libelle">Remplissage moyen</div>
+      <div class="valeur" th:text="${d.tauxRemplissageMoyen} + ' %'"></div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat bleu"><div class="libelle">Recettes du jour</div>
+      <div class="valeur" th:text="${#numbers.formatDecimal(d.recettesDuJour,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat noir"><div class="libelle">Recettes totales</div>
+      <div class="valeur" th:text="${#numbers.formatDecimal(d.recettesTotales,1,'WHITESPACE',0,'COMMA')} + ' FCFA'"></div></div></div>
+  </div>
+  <h5>Voyages du jour</h5>
+  <div class="table-responsive">
+    <table class="table bg-white shadow-sm align-middle">
+      <thead class="table-success"><tr><th>Heure</th><th>Trajet</th><th>Bus</th><th>Statut</th><th style="width:30%">Remplissage</th></tr></thead>
+      <tbody>
+        <tr th:each="v : ${d.voyagesDuJour}">
+          <td th:text="${#temporals.format(v.heureDepart,'HH:mm')}"></td>
+          <td th:text="${v.ligne.libelle}"></td>
+          <td th:text="${v.bus.immatriculation}"></td>
+          <td th:text="${v.statut}"></td>
+          <td><div class="progress"><div class="progress-bar bg-success" th:style="'width:' + ${v.tauxRemplissage} + '%'" th:text="${v.tauxRemplissage} + ' %'"></div></div></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(d.voyagesDuJour)}"><td colspan="5" class="text-muted">Aucun voyage aujourd'hui.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-muted">Réservations enregistrées au total : <strong th:text="${d.nbReservations}"></strong></p>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* ===== TransGabon Express — thème aux couleurs du Gabon ===== */
+:root {
+  --vert: #009e60;
+  --vert-fonce: #006b41;
+  --vert-clair: #e6f6ee;
+  --jaune: #fcd116;
+  --bleu: #3a75c4;
+  --texte: #1f2d2a;
+  --bs-success: #009e60;
+  --bs-success-rgb: 0, 158, 96;
+  --bs-link-color: #007f4d;
+  --bs-link-hover-color: #006b41;
+}
+body { background: #f4f7f6; color: var(--texte); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -.01em; }
+
+/* Boutons */
+.btn { border-radius: 10px; font-weight: 600; padding: .55rem 1.1rem; }
+.btn-sm { padding: .3rem .7rem; border-radius: 8px; }
+.btn-success { --bs-btn-bg: var(--vert); --bs-btn-border-color: var(--vert);
+  --bs-btn-hover-bg: var(--vert-fonce); --bs-btn-hover-border-color: var(--vert-fonce);
+  --bs-btn-active-bg: #005535; --bs-btn-active-border-color: #005535;
+  box-shadow: 0 4px 12px rgba(0,158,96,.25); }
+.btn-outline-success { --bs-btn-color: var(--vert); --bs-btn-border-color: var(--vert);
+  --bs-btn-hover-bg: var(--vert); --bs-btn-hover-border-color: var(--vert); }
+.btn-jaune { background: var(--jaune); border: 0; color: #3a3000; box-shadow: 0 4px 12px rgba(252,209,22,.35); }
+.btn-jaune:hover { background: #e8bf0c; color: #3a3000; }
+
+/* Barre de navigation */
+.navbar-gabon { background: linear-gradient(90deg, var(--vert-fonce), var(--vert)); box-shadow: 0 2px 14px rgba(0,0,0,.15); }
+.navbar-gabon .navbar-brand { font-size: 1.3rem; letter-spacing: -.01em; }
+.navbar-gabon .nav-link { color: rgba(255,255,255,.88); font-weight: 500; border-radius: 8px; padding: .45rem .8rem !important; }
+.navbar-gabon .nav-link:hover { background: rgba(255,255,255,.14); color: #fff; }
+.drapeau { display: inline-block; width: 34px; height: 4px; border-radius: 2px; vertical-align: middle; margin-left: 6px;
+  background: linear-gradient(90deg, #009e60 33%, #fcd116 33% 66%, #3a75c4 66%); }
+
+/* Hero */
+.hero { position: relative; z-index: 1; color: #fff; padding: 3.5rem 0 3.5rem; overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(252,209,22,.28), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(58,117,196,.35), transparent 45%),
+    linear-gradient(135deg, #005535 0%, #009e60 100%); }
+.hero::after { content: "🚌"; position: absolute; right: 6%; bottom: 18px; font-size: 7rem; opacity: .15; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
+.hero p.lead { opacity: .92; max-width: 560px; }
+.hero .badge-jaune { background: var(--jaune); color: #3a3000; font-weight: 700; border-radius: 999px; padding: .4rem .9rem; }
+
+.search-card { position: relative; z-index: 5; margin-top: 1.5rem; border: 0; border-radius: 18px; box-shadow: 0 18px 45px rgba(0,60,35,.18); }
+.search-card .form-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: #5b6b66; font-weight: 700; }
+.form-control, .form-select { border-radius: 10px; padding: .6rem .8rem; border-color: #d5dedb; }
+.form-control:focus, .form-select:focus { border-color: var(--vert); box-shadow: 0 0 0 .2rem rgba(0,158,96,.18); }
+
+/* Atouts */
+.feature { background: #fff; border-radius: 16px; padding: 1.5rem; height: 100%; box-shadow: 0 6px 20px rgba(0,0,0,.05); transition: transform .2s; }
+.feature:hover { transform: translateY(-4px); }
+.feature .icone { width: 54px; height: 54px; border-radius: 14px; background: var(--vert-clair); display: grid; place-items: center; font-size: 1.6rem; margin-bottom: .8rem; }
+
+/* Cartes de voyage */
+.trip { background: #fff; border-radius: 16px; padding: 1.2rem 1.4rem; margin-bottom: 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06); border-left: 6px solid var(--vert); transition: transform .15s, box-shadow .15s; }
+.trip:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.1); }
+.trip .heure { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+.trip .ville { color: #5b6b66; font-size: .9rem; }
+.trip .trait { flex: 1; min-width: 70px; height: 2px; background: repeating-linear-gradient(90deg, var(--vert) 0 6px, transparent 6px 12px); position: relative; margin: 0 .8rem; }
+.trip .trait::after { content: "🚌"; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); background: #fff; padding: 0 4px; font-size: 1.1rem; }
+.trip .prix { font-size: 1.5rem; font-weight: 800; color: var(--vert-fonce); }
+.pastille { border-radius: 999px; padding: .3rem .7rem; font-size: .8rem; font-weight: 700; }
+.pastille-ok { background: var(--vert-clair); color: var(--vert-fonce); }
+.pastille-peu { background: #fff3cd; color: #7a5b00; }
+.pastille-complet { background: #fde2e1; color: #a02420; }
+
+/* Plan des sièges */
+.bus-plan { background: #fff; border-radius: 22px; padding: 1.5rem; box-shadow: 0 8px 26px rgba(0,0,0,.08); max-width: 360px; margin: 0 auto; }
+.bus-avant { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #d5dedb; padding-bottom: .8rem; margin-bottom: 1rem; color: #5b6b66; font-size: .85rem; }
+.seat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.seat-cell { position: relative; }
+.seat-cell:nth-child(4n+2) { margin-right: 22px; }
+.seat-cell:nth-child(4n+3) { margin-left: 0; }
+.seat-input { position: absolute; opacity: 0; pointer-events: none; }
+.seat { display: grid; place-items: center; height: 44px; border-radius: 10px 10px 6px 6px; cursor: pointer; user-select: none;
+  background: #e9f7f0; border: 2px solid #bfe6d3; font-weight: 700; color: var(--vert-fonce); transition: all .12s; }
+.seat:hover { transform: scale(1.07); border-color: var(--vert); }
+.seat-input:checked + .seat { background: var(--vert); border-color: var(--vert-fonce); color: #fff; box-shadow: 0 4px 10px rgba(0,158,96,.4); }
+.seat-input:disabled + .seat { background: #e3e6e5; border-color: #d0d4d3; color: #9aa4a1; cursor: not-allowed; text-decoration: line-through; transform: none; }
+.legende span { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; font-size: .85rem; color: #5b6b66; }
+.legende i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+
+.recap { position: sticky; top: 16px; background: #fff; border-radius: 18px; padding: 1.4rem; box-shadow: 0 8px 26px rgba(0,0,0,.08); }
+.recap .total { font-size: 1.8rem; font-weight: 800; color: var(--vert-fonce); }
+
+/* Billet */
+.ticket { display: flex; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 26px rgba(0,0,0,.1); margin-bottom: 1.2rem; }
+.ticket-main { flex: 1; padding: 1.3rem 1.5rem; position: relative; }
+.ticket-main::after { content: ""; position: absolute; right: -1px; top: 0; bottom: 0; border-right: 3px dashed #cfd8d5; }
+.ticket-main::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: linear-gradient(180deg, #009e60 33%, #fcd116 33% 66%, #3a75c4 66%); }
+.ticket-main { padding-left: 1.8rem; }
+.ticket-stub { width: 130px; background: var(--vert-clair); display: grid; place-items: center; text-align: center; padding: 1rem; }
+.ticket-stub .siege { font-size: 2.4rem; font-weight: 800; color: var(--vert-fonce); line-height: 1; }
+.ticket .ref { font-family: Consolas, "Courier New", monospace; font-weight: 700; letter-spacing: .04em; font-size: 1.1rem; color: var(--vert-fonce); }
+.ticket.annule { opacity: .55; filter: grayscale(.8); }
+.ticket .petit { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: #7b8a85; }
+
+/* Tableaux & cartes génériques */
+.table { --bs-table-bg: transparent; }
+.table-responsive, table.table { border-radius: 14px; overflow: hidden; }
+.table thead.table-success th { background: var(--vert) !important; color: #fff; border: 0; font-weight: 600; padding: .85rem; }
+.table td { padding: .8rem; }
+.card { border: 0; border-radius: 16px; }
+.card.shadow-sm { box-shadow: 0 6px 20px rgba(0,0,0,.06) !important; }
+.alert { border: 0; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+
+/* Authentification */
+.auth-wrap { min-height: calc(100vh - 180px); display: grid; place-items: center; padding: 2rem 0;
+  background: radial-gradient(circle at 20% 20%, rgba(0,158,96,.12), transparent 40%), radial-gradient(circle at 80% 80%, rgba(252,209,22,.15), transparent 40%); }
+.auth-card { width: 100%; max-width: 440px; border-radius: 20px !important; box-shadow: 0 18px 45px rgba(0,60,35,.15) !important; }
+.auth-card .logo { font-size: 2.6rem; }
+
+/* Tableau de bord */
+.stat { background: #fff; border-radius: 16px; padding: 1.3rem; box-shadow: 0 6px 20px rgba(0,0,0,.06); border-top: 5px solid var(--vert); height: 100%; }
+.stat.jaune { border-top-color: var(--jaune); } .stat.bleu { border-top-color: var(--bleu); } .stat.noir { border-top-color: #34413d; }
+.stat .valeur { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+.stat .libelle { color: #5b6b66; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.progress { height: 14px; border-radius: 999px; background: #e3ebe8; }
+.progress-bar { background: linear-gradient(90deg, var(--vert), #2fd18c) !important; }
+
+/* Pied de page */
+.pied { background: #12251f; color: #b9c9c3; padding: 1.6rem 0; margin-top: 3rem; font-size: .9rem; }
+.pied strong { color: #fff; }
+
+@media (max-width: 576px) {
+  .ticket { flex-direction: column; } .ticket-stub { width: 100%; } .ticket-main::after { display: none; }
+  .trip .trait { display: none; }
+}
+@media print {
+  .navbar, .pied, .no-print { display: none !important; }
+  body { background: #fff; }
+}

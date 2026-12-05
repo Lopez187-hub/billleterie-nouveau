@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Connexion')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="auth-wrap"><div class="container d-flex justify-content-center">
+  <div class="card auth-card"><div class="card-body p-4 p-md-5">
+    <div class="text-center mb-4"><div class="logo">🚌</div><h3 class="mb-1">Bon retour !</h3>
+      <p class="text-muted mb-0">Connectez-vous pour gérer vos voyages</p></div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="alert alert-danger" th:if="${param.error}">Email ou mot de passe incorrect.</div>
+    <div class="alert alert-info" th:if="${param.logout}">Vous êtes déconnecté.</div>
+    <form th:action="@{/login}" method="post">
+      <div class="mb-3"><label class="form-label fw-semibold">Email</label>
+        <input type="email" name="username" class="form-control" placeholder="vous@exemple.ga" required autofocus></div>
+      <div class="mb-4"><label class="form-label fw-semibold">Mot de passe</label>
+        <input type="password" name="password" class="form-control" placeholder="••••••••" required></div>
+      <button class="btn btn-success w-100 py-2">Se connecter</button>
+    </form>
+    <p class="text-center mt-4 mb-0">Pas encore de compte ? <a th:href="@{/inscription}" class="fw-semibold">Inscrivez-vous</a></p>
+  </div></div>
+</div></div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

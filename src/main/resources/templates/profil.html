@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mon profil')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<div class="container py-4" style="max-width:520px">
+  <div th:replace="~{fragments :: messages}"></div>
+  <div class="card shadow-sm"><div class="card-body">
+    <h4 class="mb-3">Mon profil</h4>
+    <form th:action="@{/profil}" th:object="${form}" method="post">
+      <div class="mb-3"><label class="form-label">Email</label><input class="form-control" th:value="${email}" disabled></div>
+      <div class="mb-3"><label class="form-label">Nom</label>
+        <input type="text" th:field="*{nom}" class="form-control">
+        <div class="text-danger small" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></div></div>
+      <div class="mb-3"><label class="form-label">Téléphone</label>
+        <input type="text" th:field="*{telephone}" class="form-control">
+        <div class="text-danger small" th:if="${#fields.hasErrors('telephone')}" th:errors="*{telephone}"></div></div>
+      <div class="mb-3"><label class="form-label">Nouveau mot de passe (optionnel)</label>
+        <input type="password" th:field="*{nouveauMotDePasse}" class="form-control">
+        <div class="text-danger small" th:if="${#fields.hasErrors('nouveauMotDePasse')}" th:errors="*{nouveauMotDePasse}"></div></div>
+      <button class="btn btn-success w-100">Enregistrer</button>
+    </form>
+  </div></div>
+</div>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>
